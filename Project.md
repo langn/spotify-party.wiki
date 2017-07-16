@@ -5,32 +5,49 @@ Problem Statement: At a certain point in a party it becomes very difficult to su
 Proposed Solution: Responsive web application that allows guests to add music to the playlist through the host's account. Spotify does not support collaborative playlists via their API, so the user would give permission to Spotify Party to access and modify their playlist data. This way anyone at the party, even those without Spotify can suggest songs on behalf of the host. Suggested songs can be liked or disliked to move them up in the playlist, or remove them if they are disliked enough. Additionally the host has a few tools, like the power to ban explicit music, or veto any song. The idea is that this is mostly a hands off process for the host, and puts the power of music selection into the hands of the guests. 
 
 Potential domain objects:  
-Parties (So that many different groups can use the app at once)
- - has a playlist
- - has a host
- - has guests
-Playlists (To store the songs)
- - has songs
- - allows different roles to edit differently
-Songs
- - has a title
- - has a content rating
- - has a score of likes/dislikes by guests
-
+ - Parties (So that many different groups can use the app at once)
+   - has a playlist (one to one)
+   - has songs being voted on (many to one)
+   - has a host
+   - has guests
+ - Playlists (To store the songs)
+   - has songs (many to one)
+   - is the playlist for a party (one to one)
+   - allows different roles to edit differently
+ - Songs
+   - has a title
+   - has a content rating
+   - has a score of likes/dislikes by guests
+   - is in a playlist (many to one)
+   - can be voted on in a party (many to one)
 Potential human users:
-Host
- - In charge of the party
- - Uses their Spotify account via OAuth to manage the playlist
- - Admin control over their party
- - Can add songs that override suggested songs
-Logged in guest
- - Can join a party if that party is invite only
- - Can suggest songs
- - Can vote on songs
-Anonymous guest
- - Can only join public parties
- - Can suggest songs
- - Can vote on songs
+ - Host
+   - In charge of the party
+   - Uses their Spotify account via OAuth to manage the playlist
+   - Admin control over their party
+   - Can add songs that override suggested songs
+   - Can remove users from private party
+   - Can remove songs from the playlist
+   - Related to logged in guests by having them in their party (one to many)
+   - Related to anonymous guests by having them in their party (one to many)
+   - Has a party (one to one)
+   - Can add songs (one to many)
+ - Logged in guest
+   - Can join a party if that party is invite only
+   - Can suggest songs
+   - Can vote on songs
+   - Related to host user whose party they are in (one to one)
+   - Related to other guests by being in the same party (one to many)
+   - Is in a party (many to one)
+   - Can add songs (one to many)
+ - Anonymous guest
+   - Can only join public parties
+   - Can suggest songs
+   - Can vote on songs
+   - Related to the host user whose party they are in (one to one)
+   - Related to other guests by being in the same party as them (one to many)
+   - Is in a party (many to one)
+   - Can add songs (one to many)
 
 
 
