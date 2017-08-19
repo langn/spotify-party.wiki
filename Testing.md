@@ -1,6 +1,6 @@
 Steps specified on project requirements Google doc:  
 
-Note: [Couse home page can be found here](https://summer2-webdev-assignments.herokuapp.com/)
+Note: [Course home page can be found here](https://summer2-webdev-assignments.herokuapp.com/)
 
 i. Login as alice/alice. Now go to the profile and click on the users icon. Search for the user "admin" and follow them. You will now see that alice is a follower of admin. 
  
