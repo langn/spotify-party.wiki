@@ -1,0 +1,5 @@
+User to User Relations:
+A user can follow another user. When a user follows a user, it also adds the following user's id into an array on the followed user so that there is a two way reference. This is useful, so that when a user is deleted, any users that followed them are updated so that they no longer follow the user that no longer exists.
+To test: Login using alice/alice and click on the users icon on the profile page. Enter a username (admin is a good one to use), and follow them. Now, the admin user should be displayed on the list of users that Alice follows. (This is also viewable from the user details screen as part of the admin API, login as admin/admin and go to the admin page. Now you can click on the alice user, and you will see in the details page that Alice follows admin.
+
+User to Domain Relations: Create a party as alice. The party name will now be Alice's party, which is a reference to the embedded host user object. Additionally, joining a party as a user will add that user to the users array on the party, so go to the music icon from the profile page and you will see a list of parties that the currently logged in user is a part of.
